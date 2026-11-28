@@ -6,4 +6,5 @@ go          = { version = "1.27.4", lazy = true }
 node        = { version = "26.13.1", lazy = true }
 ruby        = { version = "4.0.10", lazy = true }
 tree-sitter = { version = "0.27.2", lazy = true }
+watchexec   = { version = "2.8.0", lazy = true }
 zig         = { version = "0.17.1", lazy = true }
