@@ -100,6 +100,7 @@ cask "paragon-ntfs"
 cask "poedit" # translation editor (gettext)
 cask "postico" # gui client for Postgres
 cask "rectangle-pro" # keyboard shortcuts window manager, paid pro version
+cask "rex-app"
 cask "telegram"
 cask "transmission"
 cask "utm" # virtual machines via QEMU
