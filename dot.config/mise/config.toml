@@ -1,4 +1,5 @@
 [tools]
+claude      = { version = "2.1.337", lazy = true }
 elixir      = { version = "1.20.5-otp-29", lazy = true }
 erlang      = { version = "29.1.3", lazy = true }
 gh          = { version = "2.106.1", lazy = true }
@@ -8,3 +9,6 @@ ruby        = { version = "4.0.10", lazy = true }
 tree-sitter = { version = "0.27.2", lazy = true }
 watchexec   = { version = "2.8.0", lazy = true }
 zig         = { version = "0.17.1", lazy = true }
+
+[env]
+ANTHROPIC_BASE_URL = "http://localhost:11434/v1"
