@@ -11,6 +11,8 @@ brew "fswatch"
 brew "fzf"
 brew "git-who" # Who wrote this code? ... https://github.com/sinclairtarget/git-who
 brew "gping"
+brew "hexedit"
+brew "hexyl"
 brew "htop"
 brew "kubectx"
 brew "lychee" # fast, async, resource-friendly link checker
