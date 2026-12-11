@@ -13,7 +13,7 @@ offset.y = -1
 decorations = "buttonless" # macOS-only; other platforms fall back to default
 decorations_theme_variant = "Dark"
 dimensions = { columns = 140, lines = 45 }
-option_as_alt = "Both" # macOS-only; ignored elsewhere
+option_as_alt = "OnlyLeft" # macOS-only; ignored elsewhere
 padding = { x = 8, y = 8 }
 
 # tmux: Ctrl+1..5 → send prefix (Ctrl+a) then the digit
