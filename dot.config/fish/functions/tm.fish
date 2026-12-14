@@ -2,40 +2,29 @@
 #
 # - tm                   # opens (or switches to) default session
 # - tm ls                # list existing tmux sessions
+# - tm ls-clients        # list clients attached to a tmux session
 # - tm blog              # opens (or switches to) the 'blog' session
 # - tm my pet project    # opens (...) the 'my-pet-project' session
 #
-# P.S. There is a (even more) simplified Bash-version in the tm.bash file. Add it to .bashrc, so
-# to use it similarly on the remote machines (where we do not want to install fish).
+# P.S. There is a Bash-version of the tm-helper in the ~/.config/bash/tm.sh file:
+# load in .bashrc and use it similarly on the remote machines (where we do not
+# want to install fish).
 function tm --description="Simplified tmux session manager"
-    if contains 'ls' $argv
-        tmux list-sessions
-        return
+    switch "$argv[1]"
+        case ls
+            tmux list-sessions
+            return
+        case ls-clients
+            # clients attached to the session (empty if detached or missing)
+            tmux list-clients -t "="(_tm_session_name $argv[2..-1]) 2>/dev/null
+            return
+        # TODO: add `tm rm <session>` command at some point
+        # case rm
+        #     # ...
+        #     # return
     end
 
-    # TODO: add tbase rm <session>
-    # if test $argv[1] = "rm"
-    #     # ...
-    #     return
-    # end
-
-    # lets build a session name (or use default <hostname> template)
-    set --local session_name
-
-    if count $argv > /dev/null
-        set session_name (string join '-' $argv)
-    else
-        # WARNING: hostname sometimes might be quite long (e.g., when using corporate VPN)
-        set session_name (hostname -s | string lower)
-    end
-
-    # truncate prefix to 32 chars max
-    if test (string length $session_name) -gt 30
-        set session_name (string sub -l 28 $session_name)…
-    end
-
-    # tmux doesn't allow us to use dots (could appear in the hostname) in the session name
-    set session_name (string replace --all '.' '-' $session_name)
+    set session_name (_tm_session_name $argv)
 
     # create new session (detached - in case we're inside another tmux session now)
     if not tmux has-session -t $session_name
@@ -48,4 +37,24 @@ function tm --description="Simplified tmux session manager"
     else
         tmux attach-session -t $session_name
     end
+end
+
+# builds a session name (or falls back to a default <hostname> template)
+function _tm_session_name
+    set --local name
+
+    if count $argv > /dev/null
+        set name (string join '-' $argv)
+    else
+        # WARNING: hostname sometimes might be quite long (e.g., when using corporate VPN)
+        set name (hostname -s | string lower)
+    end
+
+    # truncate prefix to 32 chars max
+    if test (string length $name) -gt 30
+        set name (string sub -l 28 $name)…
+    end
+
+    # tmux doesn't allow us to use dots (could appear in the hostname) in the session name
+    string replace --all '.' '-' $name
 end
