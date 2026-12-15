@@ -10,7 +10,7 @@
 [user]
   name = Sergey Kuznetsov
   email = kuznecov.sg@gmail.com
-  signingKey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIO04XojxNytNXJ5pBJPsbwreDevoGe6BuAgWfu1gkimQ kuznecov.sg@gmail.com
+  signingKey = key::ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBOvFh0925O/bDJb3DOHnE7YZwQTjWmbvv3ImF8Wz6vwpJxNFX2GudS0Pq/5/k14oiVL5hlvq+P/1FEKjy/gEP1u1DGr0FFr4z9avjGnuszFd0/UwCRr1GT1/1fjzHaPj6Q== kuznecov.sg@gmail.com
 [alias]
   st = status -s # much shorter version of the status command output, use `git status` to get the full output
   co = checkout
