@@ -3,5 +3,6 @@ switch (uname)
     case Linux
         # echo "Hi, Tux!"
     case Darwin
-        ssh-add --apple-load-keychain 2>&1 &>/dev/null
+        ssh-add -l &>/dev/null
+        or ssh-add --apple-load-keychain &>/dev/null
 end
