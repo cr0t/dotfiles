@@ -47,10 +47,13 @@ function tm --description="Simplified tmux session manager"
         case auto
             set -l all (tmux list-sessions -F '#{session_attached} #{session_name}' 2>/dev/null)
             set -l detached
+
             for line in $all
                 set -l parts (string split -m1 ' ' $line)
                 test $parts[1] -eq 0; and set -a detached $parts[2]
             end
+
+            _tm_debug_log "all=[$all] detached=[$detached]"
 
             if test (count $all) -eq 0
                 # first ever session: default (hostname) name
@@ -71,6 +74,19 @@ function tm --description="Simplified tmux session manager"
     end
 
     _tm_attach $session_name
+end
+
+function _tm_debug_log --description 'Log tm auto state and process chain'
+    set -l chain
+    set -l p $fish_pid
+
+    while test -n "$p"; and test "$p" -gt 1
+        set -a chain "$p:"(ps -o command= -p $p | string collect)
+        set p (ps -o ppid= -p $p | string trim)
+    end
+
+    echo (date '+%F %T') "$argv win=$ALACRITTY_WINDOW_ID zed=$ZED_TERM" >>/tmp/tm-auto.log
+    echo "    "(string join ' <- ' -- $chain) >>/tmp/tm-auto.log
 end
 
 # Builds a session name (or falls back to a default <hostname> template)
