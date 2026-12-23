@@ -6,22 +6,20 @@
 # - https://fishshell.com/docs/current/#default-shell
 # - https://fishshell.com/docs/current/#configuration
 
-if status is-login
-    if not set -q HOMEBREW_PREFIX
-        # M-based macOS
-        if test -x /opt/homebrew/bin/brew
-            eval (/opt/homebrew/bin/brew shellenv)
-        end
-
-        # Intel-based macOS
-        if test -x /usr/local/bin/brew
-            eval (/usr/local/bin/brew shellenv)
-        end
+if not set -q HOMEBREW_PREFIX
+    # M-based macOS
+    if test -x /opt/homebrew/bin/brew
+        eval (/opt/homebrew/bin/brew shellenv)
     end
 
-    # --path option allows us to manipulate PATH directly, see more:
-    # https://fishshell.com/docs/current/cmds/fish_add_path.html
-    fish_add_path --path $HOME/.dotfiles/littles
-    fish_add_path --path $HOME/.mix/escripts
-    fish_add_path --path $HOME/.local/bin
+    # Intel-based macOS
+    if test -x /usr/local/bin/brew
+        eval (/usr/local/bin/brew shellenv)
+    end
 end
+
+# --path option allows us to manipulate PATH directly, see more:
+# https://fishshell.com/docs/current/cmds/fish_add_path.html
+fish_add_path --path $HOME/.dotfiles/littles
+fish_add_path --path $HOME/.mix/escripts
+fish_add_path --path $HOME/.local/bin
