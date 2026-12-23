@@ -3,6 +3,7 @@
 if status is-interactive
     and test -z "$TMUX$NO_TM$SSH_CONNECTION"
     and set -q ALACRITTY_WINDOW_ID
+    and not set -q ZED_TERM
     and not test -e ~/.no_tm
     and command -q tmux
     exec fish -c 'tm auto; or env NO_TM=1 fish'

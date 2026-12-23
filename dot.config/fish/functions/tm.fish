@@ -63,8 +63,12 @@ function tm --description="Simplified tmux session manager"
             else
                 set -l choice
                 test (count $detached) -gt 0; and set choice (_tm_pick $detached)
+
                 if test -n "$choice"
                     set session_name $choice
+                else if not tmux has-session -t "="(_tm_session_name) 2>/dev/null
+                    # no hostname session yet: create it
+                    set session_name (_tm_session_name)
                 else
                     set session_name (_tm_session_name (_tm_window_name $ALACRITTY_WINDOW_ID))
                 end
