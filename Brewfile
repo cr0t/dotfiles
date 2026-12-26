@@ -30,7 +30,7 @@ brew "tree"
 brew "tree-sitter"
 brew "tree-sitter-cli" # for Neovim 0.12+
 brew "wakeonlan"
-brew "watchexec" # alternative to fswatch
+# brew "watchexec" # alternative to fswatch, managed by mise
 brew "witr" # why is this running? ps, top, lsof, ss, systemctl, docker ps...
 brew "wordnet"
 brew "yt-dlp" # audio/video downloader
@@ -49,7 +49,7 @@ brew "squashfs"
 brew "xz"
 
 # Bigger applications
-brew "ansible"
+# brew "ansible" # managed by mise
 brew "awscli"
 brew "bitwarden-cli"
 brew "colima" # for 'headless' Docker installation
