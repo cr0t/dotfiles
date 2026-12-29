@@ -9,7 +9,7 @@ node        = { version = "26.15.1", lazy = true }
 ruby        = { version = "4.1.0", lazy = true }
 tree-sitter = { version = "0.27.3", lazy = true }
 uv          = { version = "0.14.0", lazy = true }
-watchexec   = { version = "2.9.1", lazy = true }
+watchexec   = { version = "2.10.0", lazy = true }
 zig         = { version = "0.17.1", lazy = true }
 
 [env]
